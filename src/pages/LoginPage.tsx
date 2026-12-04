@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { ApiError } from '../lib/api'
 import { loadGoogleIdentity } from '../lib/google'
+import Footer from '../components/Footer'
 import { AlertIcon, BrandMark, CheckIcon, HistoryIcon, KeyIcon, UsersIcon } from '../components/icons'
 
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined
@@ -123,7 +124,7 @@ export default function LoginPage() {
         </div>
       </section>
       </div>
-      <footer className="login-footer text-tertiary text-xs">Sudo Secret · Cofre corporativo de credenciais</footer>
+      <Footer className="login-footer" />
     </main>
   )
 }

@@ -3,6 +3,7 @@ import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useFeedback } from '../lib/feedback'
 import { ACTION_LABELS, FIELD_LABELS, formatDate } from '../lib/format'
+import Footer from './Footer'
 import Combobox from './Combobox'
 import CredentialFilters, { EMPTY_FILTERS, filterKey, type FilterState, type GroupBy } from './CredentialFilters'
 import Modal from './Modal'
@@ -338,6 +339,8 @@ export default function CredentialsPanel() {
           </div>
         )}
       </div>
+
+      <div className="page-footer"><Footer /></div>
 
       {editing && (
         <Modal
