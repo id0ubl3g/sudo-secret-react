@@ -9,6 +9,14 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#f8fafd" />
     <title>Sudo Secret</title>
+    <script>
+      (function () {
+        var stored = localStorage.getItem('sudo-secret-theme')
+        var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1b1c1f')
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

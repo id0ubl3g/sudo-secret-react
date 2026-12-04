@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { ROLE_LABELS } from '../lib/format'
+import { useTheme, type ThemePreference } from '../lib/theme'
 import Avatar from './Avatar'
-import { LogOutIcon, ShieldIcon } from './icons'
+import { LogOutIcon, MonitorIcon, MoonIcon, ShieldIcon, SunIcon } from './icons'
+
+const THEME_OPTIONS: { id: ThemePreference; label: string; Icon: typeof SunIcon }[] = [
+  { id: 'system', label: 'Sistema', Icon: MonitorIcon },
+  { id: 'light', label: 'Claro', Icon: SunIcon },
+  { id: 'dark', label: 'Escuro', Icon: MoonIcon }
+]
 
 type ProfileMenuProps = {
   compact?: boolean
@@ -12,6 +19,7 @@ type ProfileMenuProps = {
 
 export default function ProfileMenu({ compact = false, pendingRequests = 0, onOpenControlPanel }: ProfileMenuProps) {
   const { user, signOut } = useAuth()
+  const { preference, setPreference } = useTheme()
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -64,6 +72,25 @@ export default function ProfileMenu({ compact = false, pendingRequests = 0, onOp
                 <span className={`badge badge-role-${user.role}`}>{ROLE_LABELS[user.role]}</span>
               </div>
               <span className="text-secondary text-sm truncate">{user.email}</span>
+            </div>
+          </div>
+          <div className="menu-divider" />
+          <div className="theme-picker">
+            <span className="theme-picker-label" id="theme-picker-label">Tema</span>
+            <div className="segmented" role="radiogroup" aria-labelledby="theme-picker-label">
+              {THEME_OPTIONS.map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={preference === id}
+                  className={preference === id ? 'segmented-item is-active' : 'segmented-item'}
+                  onClick={() => setPreference(id)}
+                >
+                  <Icon size={14} />
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
           <div className="menu-divider" />
