@@ -7,8 +7,8 @@ import StackedBars, { Legend, type BarDatum, type BarSeries } from './StackedBar
 import type { AuditSummary } from '../types'
 
 const ACCESS_SERIES: BarSeries[] = [
-  { name: 'Visualizações', color: '#1a73e8' },
-  { name: 'Cópias', color: '#d9590f' }
+  { name: 'Visualizações', color: 'var(--chart-view)' },
+  { name: 'Cópias', color: 'var(--chart-copy)' }
 ]
 
 const TOP_LIMIT = 5

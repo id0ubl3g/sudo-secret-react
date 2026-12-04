@@ -125,8 +125,8 @@ export default function StackedBars({ data, series, height: fixedHeight, maxLabe
                   base = top
 
                   return segmentIndex === segments.length - 1
-                    ? <path key={segment.seriesIndex} d={topRoundedBar(barX, top, barWidth, segmentHeight, RADIUS)} fill={fill} />
-                    : <rect key={segment.seriesIndex} x={barX} y={top} width={barWidth} height={segmentHeight} fill={fill} />
+                    ? <path key={segment.seriesIndex} d={topRoundedBar(barX, top, barWidth, segmentHeight, RADIUS)} style={{ fill }} />
+                    : <rect key={segment.seriesIndex} x={barX} y={top} width={barWidth} height={segmentHeight} style={{ fill }} />
                 })}
                 {index % labelStep === 0 && (
                   <text className="bars-axis" x={x + band / 2} y={height - 6} textAnchor="middle">{datum.label}</text>

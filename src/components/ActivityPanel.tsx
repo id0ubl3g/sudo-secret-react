@@ -29,8 +29,8 @@ const CATEGORIES = [
   { id: 'admin', label: 'Administração' }
 ]
 
-const LOGIN_SERIES: BarSeries[] = [{ name: 'Logins', color: '#1a73e8' }]
-const ACCESS_SERIES: BarSeries[] = [{ name: 'Acessos a senhas', color: '#1a73e8' }]
+const LOGIN_SERIES: BarSeries[] = [{ name: 'Logins', color: 'var(--chart-view)' }]
+const ACCESS_SERIES: BarSeries[] = [{ name: 'Acessos a senhas', color: 'var(--chart-view)' }]
 
 const numberFormatter = new Intl.NumberFormat('pt-BR')
 const timeFormatter = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
