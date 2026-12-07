@@ -293,7 +293,7 @@ export default function EnvsPanel() {
                     onClick={() => setSelectedId(envFile.id)}
                     aria-current={selected?.id === envFile.id ? 'true' : undefined}
                   >
-                    <span className="envs-item-name truncate"><code>{ENV_FILE_NAME}</code>{envFile.environment}</span>
+                    <span className="envs-item-name" title={envFile.environment}><code>{ENV_FILE_NAME}</code><span className="truncate">{envFile.environment}</span></span>
                     <span className="count-badge" title={variableCount(envFile.variables.length)}>{envFile.variables.length}</span>
                   </button>
                 ))}
@@ -307,7 +307,7 @@ export default function EnvsPanel() {
                 <div className="envs-detail-title">
                   <h2 className="truncate">{selected.project}</h2>
                   <span className="text-secondary text-sm">
-                    <span className="env-badge">{selected.environment}</span> {variableCount(selected.variables.length)} · alterado por {selected.content_updated_by_name ?? '—'} em {formatDate(selected.content_updated_at)}
+                    <span className="env-badge truncate" title={selected.environment}>{selected.environment}</span> {variableCount(selected.variables.length)} · alterado por {selected.content_updated_by_name ?? '—'} em {formatDate(selected.content_updated_at)}
                   </span>
                 </div>
                 <div className="row-actions">
@@ -365,7 +365,7 @@ export default function EnvsPanel() {
               </label>
               <label className="field">
                 <span>Ambiente</span>
-                <Combobox required maxLength={40} placeholder="Ex.: production" options={options.environment} value={form.environment} onChange={(environment) => setForm((current) => ({ ...current, environment }))} />
+                <Combobox required maxLength={100} placeholder="Ex.: production" options={options.environment} value={form.environment} onChange={(environment) => setForm((current) => ({ ...current, environment }))} />
               </label>
             </div>
             {formError && <p className="inline-alert" role="alert">{formError}</p>}
