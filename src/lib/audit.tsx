@@ -1,5 +1,5 @@
 import { isValidElement, type ReactNode } from 'react'
-import { DENIAL_REASONS, FIELD_LABELS, ROLE_LABELS } from './format'
+import { ACCESS_LABELS, DENIAL_REASONS, FIELD_LABELS, ROLE_LABELS } from './format'
 import type { ControlEvent } from '../types'
 
 const numberFormatter = new Intl.NumberFormat('pt-BR')
@@ -68,9 +68,9 @@ export function describeEvent(event: ControlEvent): ReactNode {
     case 'account.access_requested': return <>solicitou acesso</>
     case 'account.google_linked': return <>vinculou a conta Google</>
     case 'account.email_changed': return <>teve o e-mail atualizado pelo Google</>
-    case 'user.approve': return <>aprovou {target} como {ROLE_LABELS[String(metadata.role)] ?? String(metadata.role ?? '')}</>
+    case 'user.approve': return <>aprovou {target} como {ROLE_LABELS[String(metadata.role)] ?? String(metadata.role ?? '')}{metadata.access && metadata.access !== 'all' && <span className="text-secondary"> ({ACCESS_LABELS[String(metadata.access)]?.toLowerCase()})</span>}</>
     case 'user.reject': return <>recusou o acesso de {target}</>
-    case 'user.update': return <>alterou {target}{fields && <span className="text-secondary"> ({fields === 'role' ? 'perfil' : fields})</span>}</>
+    case 'user.update': return <>alterou {target}{fields && <span className="text-secondary"> ({fields})</span>}</>
     case 'user.disable': return <>desativou {target}</>
     case 'user.enable': return <>reativou {target}</>
     case 'user.sessions_revoked': return <>encerrou as sessões de {target}</>

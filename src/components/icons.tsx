@@ -110,6 +110,10 @@ export const UploadIcon = (props: IconProps) => (
   <Icon {...props}><path d="M12 15V3" /><path d="m7 8 5-5 5 5" /><path d="M4 21h16" /></Icon>
 )
 
+export const MoreIcon = (props: IconProps) => (
+  <Icon {...props}><circle cx="12" cy="5" r="1.4" fill="currentColor" /><circle cx="12" cy="12" r="1.4" fill="currentColor" /><circle cx="12" cy="19" r="1.4" fill="currentColor" /></Icon>
+)
+
 export function BrandMark({ size = 28 }: { size?: number }) {
   return <img className="brand-mark" src={size > 48 ? '/logo.png' : '/logo-192.png'} alt="" width={size} height={size} />
 }

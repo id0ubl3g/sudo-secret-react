@@ -1,5 +1,7 @@
 export type Role = 'admin' | 'editor' | 'viewer'
 
+export type Access = 'all' | 'credentials' | 'envs'
+
 export type Organization = {
   id: string
   name: string
@@ -12,6 +14,7 @@ export type User = {
   email: string
   picture_url: string | null
   role: Role
+  access: Access
   status: 'active' | 'pending' | 'disabled'
   google_linked: boolean
   created_at: string

@@ -2,12 +2,14 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useFeedback } from '../lib/feedback'
-import { formatDate, formatRelative, ROLE_LABELS } from '../lib/format'
+import { ACCESS_LABELS, formatDate, formatRelative, ROLE_LABELS } from '../lib/format'
 import Avatar from './Avatar'
+import UserMenu from './UserMenu'
 import { UsersIcon } from './icons'
-import type { Role, User } from '../types'
+import type { Access, Role, User } from '../types'
 
 const ROLES: Role[] = ['viewer', 'editor', 'admin']
+const ACCESSES: Access[] = ['all', 'credentials', 'envs']
 const REFRESH_INTERVAL_MS = 30000
 
 export default function UsersPanel({ onPendingChange }: { onPendingChange?: (count: number) => void }) {
@@ -16,6 +18,7 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [approvalRoles, setApprovalRoles] = useState<Record<string, Role>>({})
+  const [approvalAccess, setApprovalAccess] = useState<Record<string, Access>>({})
 
   const load = useCallback(async () => {
     try {
@@ -62,9 +65,10 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
 
   async function approve(target: User) {
     const role = approvalRoles[target.id] ?? 'viewer'
+    const access = role === 'admin' ? 'all' : approvalAccess[target.id] ?? 'all'
     await run(
-      () => api(`/api/accounts/users/${target.id}/approve`, { method: 'POST', body: JSON.stringify({ role }) }),
-      `${target.name} aprovado como ${ROLE_LABELS[role]}.`
+      () => api(`/api/accounts/users/${target.id}/approve`, { method: 'POST', body: JSON.stringify({ role, access }) }),
+      `${target.name} aprovado como ${ROLE_LABELS[role]}${access === 'all' ? '' : ` (${ACCESS_LABELS[access].toLowerCase()})`}.`
     )
   }
 
@@ -85,6 +89,13 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
     await run(
       () => api(`/api/accounts/users/${target.id}`, { method: 'PATCH', body: JSON.stringify({ role }) }),
       `Perfil de ${target.name} atualizado. As sessões dele foram encerradas.`
+    )
+  }
+
+  async function changeAccess(target: User, access: Access) {
+    await run(
+      () => api(`/api/accounts/users/${target.id}`, { method: 'PATCH', body: JSON.stringify({ access }) }),
+      `Acesso de ${target.name} alterado para ${ACCESS_LABELS[access].toLowerCase()}. As sessões dele foram encerradas.`
     )
   }
 
@@ -159,6 +170,15 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
                   >
                     {ROLES.map((role) => <option key={role} value={role}>{ROLE_LABELS[role]}</option>)}
                   </select>
+                  <select
+                    className="select-compact"
+                    value={(approvalRoles[target.id] ?? 'viewer') === 'admin' ? 'all' : approvalAccess[target.id] ?? 'all'}
+                    disabled={(approvalRoles[target.id] ?? 'viewer') === 'admin'}
+                    onChange={(event) => setApprovalAccess({ ...approvalAccess, [target.id]: event.target.value as Access })}
+                    aria-label={`Acesso para ${target.name}`}
+                  >
+                    {ACCESSES.map((access) => <option key={access} value={access}>{ACCESS_LABELS[access]}</option>)}
+                  </select>
                   <button className="btn btn-ghost btn-sm btn-ghost-danger" onClick={() => reject(target)}>Recusar</button>
                   <button className="btn btn-primary btn-sm" onClick={() => approve(target)}>Aprovar</button>
                 </div>
@@ -196,13 +216,8 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
                             {target.id === me.id && <span className="text-tertiary"> (você)</span>}
                           </span>
                           {target.status === 'disabled' && <span className="disabled-tag">Desativado</span>}
-                          {canManage(target) ? (
-                            <select className={`role-select badge-role-${target.role}`} value={target.role} onChange={(event) => changeRole(target, event.target.value as Role)} aria-label={`Perfil de ${target.name}`} title="Alterar perfil">
-                              {ROLES.map((role) => <option key={role} value={role}>{ROLE_LABELS[role]}</option>)}
-                            </select>
-                          ) : (
-                            <span className={`badge badge-role-${target.role}`}>{ROLE_LABELS[target.role]}</span>
-                          )}
+                          <span className={`badge badge-role-${target.role}`}>{ROLE_LABELS[target.role]}</span>
+                          {target.access !== 'all' && <span className="access-tag">{ACCESS_LABELS[target.access]}</span>}
                         </span>
                         <span className="text-secondary text-xs truncate">{target.email}</span>
                       </div>
@@ -219,14 +234,15 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
                   </td>
                   <td className="col-actions">
                     <div className="row-actions">
-                      {canManage(target) && target.status === 'active' && (
-                        <>
-                          <button className="btn btn-ghost btn-sm" onClick={() => revokeSessions(target)}>Encerrar sessões</button>
-                          <button className="btn btn-ghost btn-sm btn-ghost-danger" onClick={() => disable(target)}>Desativar</button>
-                        </>
-                      )}
-                      {canManage(target) && target.status === 'disabled' && (
-                        <button className="btn btn-ghost btn-sm btn-ghost-primary" onClick={() => enable(target)}>Reativar</button>
+                      {canManage(target) && (
+                        <UserMenu
+                          target={target}
+                          onRole={(role) => changeRole(target, role)}
+                          onAccess={(access) => changeAccess(target, access)}
+                          onRevokeSessions={() => revokeSessions(target)}
+                          onDisable={() => disable(target)}
+                          onEnable={() => enable(target)}
+                        />
                       )}
                     </div>
                   </td>

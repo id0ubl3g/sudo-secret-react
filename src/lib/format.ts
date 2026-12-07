@@ -35,6 +35,12 @@ export const ROLE_LABELS: Record<string, string> = {
   viewer: 'Leitor'
 }
 
+export const ACCESS_LABELS: Record<string, string> = {
+  all: 'Credenciais e envs',
+  credentials: 'Só credenciais',
+  envs: 'Só envs'
+}
+
 export const ACTION_LABELS: Record<string, string> = {
   'auth.login': 'Login',
   'auth.logout': 'Logout',
@@ -77,7 +83,9 @@ export const FIELD_LABELS: Record<string, string> = {
   deleted_at: 'exclusão',
   project: 'projeto',
   environment: 'ambiente',
-  content: 'variáveis'
+  content: 'variáveis',
+  role: 'perfil',
+  access: 'acesso'
 }
 
 export const DENIAL_REASONS: Record<string, string> = {
