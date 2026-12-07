@@ -541,7 +541,7 @@ input::placeholder { color: var(--color-text-tertiary); }
 .modal-sm { max-width: 400px; }
 .modal-md { max-width: 520px; }
 .modal-lg { max-width: 820px; }
-.modal-xl { max-width: min(1440px, calc(100vw - 48px)); height: min(860px, calc(100vh - 48px)); }
+.modal-xl { max-width: min(1320px, calc(100vw - 72px)); height: min(830px, calc(100vh - 72px)); }
 .modal-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-5) var(--space-6) var(--space-3); }
 .modal-body { padding: var(--space-2) var(--space-6) var(--space-5); overflow-y: auto; }
 .modal-footer { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) var(--space-6) var(--space-5); }
@@ -549,7 +549,7 @@ input::placeholder { color: var(--color-text-tertiary); }
 
 .modal-xl .modal-header { padding-top: var(--space-3); padding-bottom: var(--space-3); }
 .modal-xl .modal-body { display: flex; flex: 1; min-height: 0; padding: 0; overflow: hidden; border-top: 1px solid var(--color-border); }
-.control-panel { display: grid; grid-template-columns: 176px minmax(0, 1fr); flex: 1; min-height: 0; }
+.control-panel { display: grid; grid-template-columns: 160px minmax(0, 1fr); flex: 1; min-height: 0; }
 .control-nav { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3); border-right: 1px solid var(--color-border); background: var(--color-bg); }
 .control-nav-item { display: flex; align-items: center; gap: var(--space-3); height: 36px; padding: 0 var(--space-3); border: none; border-radius: var(--radius-full); background: transparent; color: var(--color-text-secondary); font: inherit; font-size: var(--text-sm); font-weight: 500; text-align: left; cursor: pointer; transition: background var(--transition), color var(--transition); }
 .control-nav-item:hover { background: var(--color-surface-hover); color: var(--color-text); }
