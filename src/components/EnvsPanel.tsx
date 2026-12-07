@@ -458,12 +458,17 @@ function EnvTimeline({ envFile, prompt, entries }: { envFile: EnvFile; prompt: s
                 <VersionSnapshot
                   envFile={envFile}
                   prompt={prompt}
-                  versionId={entry.previous_version_id}
+                  path={`/api/envs/${envFile.id}/versions/${entry.previous_version_id}`}
                   title={`Versão anterior${entry.previous_set_by_name ? `, salva por ${entry.previous_set_by_name}` : ''}${entry.previous_set_at ? ` em ${formatDate(entry.previous_set_at)}` : ''}`}
                 />
               )}
-              {entry.action === 'env.create' && entry.initial_version_id && (
-                <VersionSnapshot envFile={envFile} prompt={prompt} versionId={entry.initial_version_id} title="Versão inicial" />
+              {entry.action === 'env.create' && (
+                <VersionSnapshot
+                  envFile={envFile}
+                  prompt={prompt}
+                  path={entry.initial_version_id ? `/api/envs/${envFile.id}/versions/${entry.initial_version_id}` : `/api/envs/${envFile.id}`}
+                  title={entry.initial_version_id ? 'Versão inicial' : 'Versão inicial (ainda é a versão atual)'}
+                />
               )}
             </div>
           </li>
@@ -495,10 +500,9 @@ function VariablesDiff({ diff }: { diff: EnvActivityEntry['variables'] }) {
   )
 }
 
-function VersionSnapshot({ envFile, prompt, versionId, title }: { envFile: EnvFile; prompt: string; versionId: string; title: string }) {
+function VersionSnapshot({ envFile, prompt, path, title }: { envFile: EnvFile; prompt: string; path: string; title: string }) {
   const { notify } = useFeedback()
   const [open, setOpen] = useState(false)
-  const path = `/api/envs/${envFile.id}/versions/${versionId}`
 
   async function fetchContent(operation: 'reveal' | 'copy'): Promise<string> {
     const response = await api<{ data: { content: string } }>(`${path}/${operation}`, { method: 'POST' })
@@ -534,7 +538,7 @@ function VersionSnapshot({ envFile, prompt, versionId, title }: { envFile: EnvFi
               prompt={prompt}
               fileName={ENV_FILE_NAME}
               variables={[]}
-              resetKey={versionId}
+              resetKey={path}
               canReveal
               autoReveal
               load={() => fetchContent('reveal')}
