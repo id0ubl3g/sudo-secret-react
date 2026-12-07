@@ -94,6 +94,7 @@ export default function EnvTerminal({ title, prompt, fileName, variables, resetK
   const [typed, setTyped] = useState(0)
   const [expiresAt, setExpiresAt] = useState(0)
   const cancels = useRef<(() => void)[]>([])
+  const body = useRef<HTMLDivElement>(null)
   const phaseRef = useRef<Phase>('masked')
   const callbacks = useRef({ load, onError, onSealed })
   callbacks.current = { load, onError, onSealed }
@@ -182,6 +183,7 @@ export default function EnvTerminal({ title, prompt, fileName, variables, resetK
 
         const parsed = parseEnvLines(content)
         setLines(parsed)
+        body.current?.scrollTo({ top: 0 })
 
         function show() {
           changePhase('visible')
@@ -275,7 +277,7 @@ export default function EnvTerminal({ title, prompt, fileName, variables, resetK
           <i className="is-close" />
         </span>
       </header>
-      <div className="terminal-body" tabIndex={0} onKeyDown={onKeyDown} aria-label={`Conteúdo de ${fileName}`}>
+      <div ref={body} className="terminal-body" tabIndex={0} onKeyDown={onKeyDown} aria-label={`Conteúdo de ${fileName}`}>
         <div className="terminal-line">
           <span className="terminal-prompt">{prompt}</span>
           <span className="terminal-path">:{title}$</span>
@@ -288,7 +290,7 @@ export default function EnvTerminal({ title, prompt, fileName, variables, resetK
           ))}
           {!unlocked && variables.length === 0 && <div className="terminal-row terminal-comment"># (vazio)</div>}
         </div>
-        <div className="terminal-line">
+        <div className="terminal-line is-sticky">
           <span className="terminal-prompt">{prompt}</span>
           <span className="terminal-path">:{title}$</span>
           {phase === 'masked' && canReveal ? (
