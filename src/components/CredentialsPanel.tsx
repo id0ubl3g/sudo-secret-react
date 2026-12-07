@@ -216,7 +216,7 @@ export default function CredentialsPanel() {
   const columnCount = (showCompany ? 1 : 0) + (showService ? 1 : 0) + 3 + (hasActions ? 1 : 0)
 
   return (
-    <section className="page">
+    <section className="page page-credentials">
       <header className="page-header">
         <div>
           <h1>Credenciais</h1>
@@ -239,7 +239,7 @@ export default function CredentialsPanel() {
         </div>
       </header>
 
-      <div className="surface">
+      <div className="surface surface-credentials">
         <div className="table-scroll">
           <table className="table table-fixed table-credentials">
             <thead>

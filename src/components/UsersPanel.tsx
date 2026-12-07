@@ -132,7 +132,7 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
             <h2>Solicitações de acesso</h2>
             <span className="count-badge">{pendingUsers.length}</span>
           </div>
-          <div className="surface">
+          <div className="surface requests-list">
             {pendingUsers.map((target) => (
               <div key={target.id} className="request-row">
                 <div className="user-cell">
@@ -168,9 +168,9 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
         </div>
       )}
 
-      <div className="surface">
+      <div className="surface surface-users">
         <div className="table-scroll">
-          <table className="table">
+          <table className="table table-users">
             <thead>
               <tr>
                 <th>Usuário</th>
