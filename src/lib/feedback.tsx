@@ -25,7 +25,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
 
   const notify = useCallback((message: string, kind: ToastKind = 'success') => {
     const id = nextId.current++
-    setToasts((current) => [...current.slice(-2), { id, kind, message }])
+    setToasts([{ id, kind, message }])
     setTimeout(() => dismiss(id), kind === 'error' ? 6000 : 4000)
   }, [dismiss])
 

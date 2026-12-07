@@ -88,14 +88,14 @@ export default function UsersPanel({ onPendingChange }: { onPendingChange?: (cou
   async function changeRole(target: User, role: Role) {
     await run(
       () => api(`/api/accounts/users/${target.id}`, { method: 'PATCH', body: JSON.stringify({ role }) }),
-      `Perfil de ${target.name} atualizado. As sessões dele foram encerradas.`
+      `Perfil de ${target.name} atualizado. As sessões foram encerradas.`
     )
   }
 
   async function changeAccess(target: User, access: Access) {
     await run(
       () => api(`/api/accounts/users/${target.id}`, { method: 'PATCH', body: JSON.stringify({ access }) }),
-      `Acesso de ${target.name} alterado para ${ACCESS_LABELS[access].toLowerCase()}. As sessões dele foram encerradas.`
+      `Acesso de ${target.name} alterado para ${ACCESS_LABELS[access].toLowerCase()}. As sessões foram encerradas.`
     )
   }
 
