@@ -368,7 +368,6 @@ export default function EnvsPanel() {
                 <Combobox required maxLength={100} placeholder="Ex.: production" options={options.environment} value={form.environment} onChange={(environment) => setForm((current) => ({ ...current, environment }))} />
               </label>
             </div>
-            {formError && <p className="inline-alert" role="alert">{formError}</p>}
             <div className="field">
               <span className="field-row">
                 <span>Conteúdo</span>
@@ -401,7 +400,9 @@ export default function EnvsPanel() {
                   <span><kbd>^X</kbd> Cancelar</span>
                 </div>
               </div>
-              <small className="text-tertiary">Criptografado antes de ir para o banco. Só os nomes das variáveis ficam visíveis.</small>
+              <p className={formError ? 'form-status is-error' : 'form-status'} role={formError ? 'alert' : undefined} title={formError ?? undefined}>
+                {formError ?? 'Criptografado antes de ir para o banco. Só os nomes das variáveis ficam visíveis.'}
+              </p>
             </div>
           </form>
         </Modal>
