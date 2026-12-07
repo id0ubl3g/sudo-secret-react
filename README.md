@@ -102,7 +102,7 @@ The screenshots in this README use made-up companies, people and data.
 
 Administrators open the **Painel de controle** from the profile menu. It is a large popup with its own sidebar and two sections:
 
-- **Usuários**, with a badge counting the access requests. Requests come first, with when the person asked, how many times they tried again, the role to grant and **Aprovar** or **Recusar**. Below them every user of the organization with their role (changed in place), whether they are online or when they were last seen, **Encerrar sessões** to sign them out everywhere and **Desativar** or **Reativar**. An administrator cannot change, disable or sign out their own account
+- **Usuários**, with a badge counting the access requests. Requests come first, with when the person asked, how many times they tried again, the role and the access to grant and **Aprovar** or **Recusar**. Below them every user of the organization with their role, a tag when their access is limited (**Só credenciais** or **Só envs**) and whether they are online or when they were last seen. The ⋮ button on each row opens a menu to change the **Perfil** (**Leitor**, **Editor**, **Admin**) and the **Acesso** (**Credenciais e envs**, **Só credenciais**, **Só envs**), **Encerrar sessões** to sign them out everywhere and **Desativar** or **Reativar**. An administrator cannot change, disable or sign out their own account, and administrators always reach both areas
 - **Atividade**, the audit log turned into control over people and passwords, for **Hoje**, **7 dias**, **30 dias**, **6 meses** or a range picked in **Datas** (up to 180 days), always in Brasília time:
   - A list of users on the left, searchable, with **Todos os usuários** on top, and for each person their logins, password accesses, failed sign-ins and last action
   - **Todos os usuários** shows the totals of views, copies, changes, deletions and active users, then three columns: **Últimos registros**, the whole log of the period in a list that loads more as it scrolls, grouped by day, filtered by kind of event and exported as CSV; **Acessos por dia** and **Horário**, stacked bar charts of views and copies; and **Quem mais acessa** and **Senhas mais acessadas**, the top 5 of each, where a person opens their own view
@@ -120,7 +120,7 @@ Administrators open the **Painel de controle** from the profile menu. It is a la
 </p>
 
 <p align="center">
-  <img src=".github/users.png" alt="Usuários with an access request to approve or refuse with a role, and the users table with roles, online status, Encerrar sessões and Desativar, and a disabled user with Reativar" width="100%">
+  <img src=".github/users.png" alt="Usuários with an access request to approve with a role and an access, the users table with roles, Só envs and Só credenciais tags and online status, and the ⋮ menu of an editor open with Perfil, Acesso, Encerrar sessões and Desativar" width="100%">
 </p>
 
 <!-- markdownlint-enable MD033 -->
@@ -167,6 +167,7 @@ Administrators open the **Painel de controle** from the profile menu. It is a la
   │   │   ├── ProfileMenu.tsx
   │   │   ├── SecretSpotlight.tsx
   │   │   ├── StackedBars.tsx
+  │   │   ├── UserMenu.tsx
   │   │   └── UsersPanel.tsx
   │   ├── lib/
   │   │   ├── api.ts
@@ -317,6 +318,8 @@ On a server, clone this repository into `frontend/` inside the API and run the A
 | `viewer` | The credentials list, search and filters, the reveal and copy of passwords, and the **Envs** terminal with reveal, copy and download |
 | `editor` | Everything above and **Nova credencial**, **Novo .env** and editing both |
 | `admin` | Everything above and delete, the activity of each credential and `.env` with their previous versions, and the **Painel de controle** with **Usuários** and **Atividade** |
+
+Each user's access hides the area they cannot reach: with **Só credenciais** the sidebar has no **Envs**, and with **Só envs** it opens straight on **Envs**.
 
 ## License
 
