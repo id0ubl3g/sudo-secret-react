@@ -257,8 +257,6 @@ export default function EnvTerminal({ title, prompt, fileName, variables, resetK
   return (
     <div className={`terminal is-${phase}`}>
       <header className="terminal-bar">
-        <span className="terminal-dots" aria-hidden="true"><i /><i /><i /></span>
-        <span className="terminal-title truncate">{prompt}: {title}</span>
         <span className="terminal-status">
           {phase === 'visible' && (
             <>
@@ -269,6 +267,12 @@ export default function EnvTerminal({ title, prompt, fileName, variables, resetK
           {phase === 'encrypting' && <span className="terminal-lock"><KeyIcon size={14} />Criptografando…</span>}
           {phase === 'decrypting' && <span className="terminal-lock"><KeyIcon size={14} />Descriptografando…</span>}
           {(phase === 'masked' || phase === 'typing') && <span className="terminal-lock is-idle"><KeyIcon size={14} />Criptografado</span>}
+        </span>
+        <span className="terminal-title truncate">{prompt}: {title}</span>
+        <span className="terminal-controls" aria-hidden="true">
+          <i className="is-minimize" />
+          <i className="is-maximize" />
+          <i className="is-close" />
         </span>
       </header>
       <div className="terminal-body" tabIndex={0} onKeyDown={onKeyDown} aria-label={`Conteúdo de ${fileName}`}>
