@@ -2,14 +2,23 @@ import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../lib/auth'
 import { api } from '../lib/api'
 import CredentialsPanel from '../components/CredentialsPanel'
+import EnvsPanel from '../components/EnvsPanel'
 import ProfileMenu from '../components/ProfileMenu'
 import ControlPanel from '../components/ControlPanel'
-import { BrandMark, KeyIcon, MenuIcon, SidebarIcon } from '../components/icons'
+import { BrandMark, KeyIcon, MenuIcon, SidebarIcon, TerminalIcon } from '../components/icons'
 import type { User } from '../types'
 
 const PENDING_INTERVAL_MS = 60000
 const COLLAPSED_STORAGE_KEY = 'sudo-secret:sidebar-collapsed'
 const HEARTBEAT_INTERVAL_MS = 60000
+const SECTION_STORAGE_KEY = 'sudo-secret:section'
+
+type Section = 'credentials' | 'envs'
+
+const SECTION_LABELS: Record<Section, string> = {
+  credentials: 'Credenciais',
+  envs: 'Envs'
+}
 
 export default function DashboardPage() {
   const { user, can } = useAuth()
@@ -17,6 +26,7 @@ export default function DashboardPage() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [controlPanelOpen, setControlPanelOpen] = useState(false)
   const [pendingRequests, setPendingRequests] = useState(0)
+  const [storedSection, setStoredSection] = useState<Section>(() => (localStorage.getItem(SECTION_STORAGE_KEY) === 'envs' ? 'envs' : 'credentials'))
   const isAdmin = can('users:read')
   const closeControlPanel = useCallback(() => setControlPanelOpen(false), [])
 
@@ -37,6 +47,10 @@ export default function DashboardPage() {
     const timer = setInterval(refresh, PENDING_INTERVAL_MS)
     return () => clearInterval(timer)
   }, [isAdmin])
+
+  useEffect(() => {
+    localStorage.setItem(SECTION_STORAGE_KEY, storedSection)
+  }, [storedSection])
 
   useEffect(() => {
     localStorage.setItem(COLLAPSED_STORAGE_KEY, collapsed ? '1' : '0')
@@ -78,6 +92,19 @@ export default function DashboardPage() {
   }
 
   const canReadCredentials = can('credentials:read')
+  const canReadEnvs = can('envs:read')
+  const section: Section = storedSection === 'envs' ? (canReadEnvs ? 'envs' : 'credentials') : (canReadCredentials ? 'credentials' : 'envs')
+
+  function openSection(next: Section) {
+    setDrawerOpen(false)
+
+    if (next === section) {
+      goHome()
+      return
+    }
+
+    setStoredSection(next)
+  }
 
   function goHome() {
     setDrawerOpen(false)
@@ -89,7 +116,7 @@ export default function DashboardPage() {
       <header className="mobile-bar">
         <button className="icon-btn" onClick={() => setDrawerOpen(true)} aria-label="Abrir menu"><MenuIcon /></button>
         <button className="brand-home" onClick={goHome} aria-label="Ir para o início" title="Início"><BrandMark size={24} /></button>
-        <span className="mobile-title">Credenciais</span>
+        <span className="mobile-title">{SECTION_LABELS[section]}</span>
       </header>
 
       <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)} />
@@ -115,9 +142,15 @@ export default function DashboardPage() {
 
         <nav className="sidebar-nav">
           {canReadCredentials && (
-            <button className="nav-item is-active" onClick={goHome} aria-current="page" title={collapsed ? 'Credenciais' : undefined}>
+            <button className={section === 'credentials' ? 'nav-item is-active' : 'nav-item'} onClick={() => openSection('credentials')} aria-current={section === 'credentials' ? 'page' : undefined} title={collapsed ? SECTION_LABELS.credentials : undefined}>
               <KeyIcon />
-              <span className="nav-label">Credenciais</span>
+              <span className="nav-label">{SECTION_LABELS.credentials}</span>
+            </button>
+          )}
+          {canReadEnvs && (
+            <button className={section === 'envs' ? 'nav-item is-active' : 'nav-item'} onClick={() => openSection('envs')} aria-current={section === 'envs' ? 'page' : undefined} title={collapsed ? SECTION_LABELS.envs : undefined}>
+              <TerminalIcon />
+              <span className="nav-label">{SECTION_LABELS.envs}</span>
             </button>
           )}
         </nav>
@@ -132,7 +165,8 @@ export default function DashboardPage() {
       </aside>
 
       <main className="main">
-        {canReadCredentials && <CredentialsPanel />}
+        {section === 'credentials' && canReadCredentials && <CredentialsPanel />}
+        {section === 'envs' && canReadEnvs && <EnvsPanel />}
       </main>
 
       {controlPanelOpen && isAdmin && (

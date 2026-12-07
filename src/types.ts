@@ -74,6 +74,44 @@ export type ActivityEntry = {
   initial_values: Record<string, string | null> | null
 }
 
+export type EnvFile = {
+  id: string
+  project: string
+  environment: string
+  variables: string[]
+  created_at: string
+  updated_at: string
+  created_by: string
+  created_by_name: string | null
+  updated_by: string | null
+  updated_by_name: string | null
+  content_updated_at: string
+  content_updated_by: string
+  content_updated_by_name: string | null
+}
+
+export type EnvFileInput = {
+  project: string
+  environment: string
+  content: string
+}
+
+export type EnvOptions = {
+  project: FieldOption[]
+  environment: FieldOption[]
+}
+
+export type EnvVariablesDiff = {
+  added?: string[]
+  removed?: string[]
+  changed?: string[]
+}
+
+export type EnvActivityEntry = Omit<ActivityEntry, 'initial_values'> & {
+  initial_values: Record<string, string> | null
+  variables: EnvVariablesDiff | null
+}
+
 export type AuthResponse = {
   message: string
   access_token: string
@@ -111,6 +149,10 @@ export type AuditEvent = {
   company: string | null
   service: string | null
   credential_deleted: boolean | null
+  env_file_id: string | null
+  project: string | null
+  environment: string | null
+  env_file_deleted: boolean | null
 }
 
 export type AuditPeriod = { days: number; from: string; to: string; timezone: string }

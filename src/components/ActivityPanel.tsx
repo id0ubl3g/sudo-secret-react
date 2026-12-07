@@ -26,6 +26,7 @@ const CATEGORIES = [
   { id: 'copy', label: 'Cópias' },
   { id: 'change', label: 'Alterações' },
   { id: 'delete', label: 'Exclusões' },
+  { id: 'env', label: 'Envs' },
   { id: 'admin', label: 'Administração' }
 ]
 

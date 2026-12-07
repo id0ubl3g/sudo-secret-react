@@ -58,6 +58,14 @@ export const ACTION_LABELS: Record<string, string> = {
   'credential.copy': 'Senha copiada',
   'credential.view_previous': 'Senha anterior visualizada',
   'credential.copy_previous': 'Senha anterior copiada',
+  'env.create': '.env criado',
+  'env.update': '.env alterado',
+  'env.delete': '.env excluído',
+  'env.view': '.env visualizado',
+  'env.copy': '.env copiado',
+  'env.download': '.env baixado',
+  'env.view_previous': 'Versão anterior do .env visualizada',
+  'env.copy_previous': 'Versão anterior do .env copiada',
   'audit.export': 'Auditoria exportada'
 }
 
@@ -66,7 +74,10 @@ export const FIELD_LABELS: Record<string, string> = {
   service: 'serviço',
   email: 'e-mail',
   secret: 'senha',
-  deleted_at: 'exclusão'
+  deleted_at: 'exclusão',
+  project: 'projeto',
+  environment: 'ambiente',
+  content: 'variáveis'
 }
 
 export const DENIAL_REASONS: Record<string, string> = {

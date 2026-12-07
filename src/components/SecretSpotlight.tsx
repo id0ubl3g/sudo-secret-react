@@ -2,12 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { CloseIcon, CopyIcon, KeyIcon } from './icons'
 
 export const REVEAL_TIMEOUT_MS = 20000
-const SCRAMBLE_MS = 1300
+export const SCRAMBLE_MS = 1300
 const SETTLE_MS = 450
-const FRAME_MS = 45
+export const FRAME_MS = 45
 export const SPOTLIGHT_LIFETIME_MS = REVEAL_TIMEOUT_MS + SCRAMBLE_MS + SETTLE_MS + 250
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*+=?<>/\\{}[]~^'
-const MASK = '•'
+export const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*+=?<>/\\{}[]~^'
+export const MASK = '•'
 
 type Phase = 'visible' | 'encrypting' | 'sealed'
 
@@ -20,7 +20,7 @@ type SecretSpotlightProps = {
   onClose: () => void
 }
 
-function randomGlyph(): string {
+export function randomGlyph(): string {
   return GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
 }
 
@@ -153,7 +153,7 @@ export default function SecretSpotlight({ title, subtitle, secret, expiresAt, on
   )
 }
 
-function RevealTimer({ expiresAt, size, stroke }: { expiresAt: number; size: number; stroke: number }) {
+export function RevealTimer({ expiresAt, size, stroke }: { expiresAt: number; size: number; stroke: number }) {
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
@@ -176,7 +176,7 @@ function RevealTimer({ expiresAt, size, stroke }: { expiresAt: number; size: num
   const center = size / 2
 
   return (
-    <span className={seconds <= 5 ? 'reveal-timer is-ending' : 'reveal-timer'} style={{ width: size, height: size }} role="timer" aria-label={`Senha visível por mais ${seconds} segundos`}>
+    <span className={seconds <= 5 ? 'reveal-timer is-ending' : 'reveal-timer'} style={{ width: size, height: size }} role="timer" aria-label={`Visível por mais ${seconds} segundos`}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
         <circle className="reveal-track" cx={center} cy={center} r={radius} strokeWidth={stroke} />
         <circle

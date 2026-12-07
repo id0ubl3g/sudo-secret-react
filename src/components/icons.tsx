@@ -98,6 +98,18 @@ export const MonitorIcon = (props: IconProps) => (
   <Icon {...props}><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8" /><path d="M12 16v4" /></Icon>
 )
 
+export const TerminalIcon = (props: IconProps) => (
+  <Icon {...props}><rect x="2.5" y="4" width="19" height="16" rx="2" /><path d="m7 9 3 3-3 3" /><path d="M13 15h4" /></Icon>
+)
+
+export const DownloadIcon = (props: IconProps) => (
+  <Icon {...props}><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M4 21h16" /></Icon>
+)
+
+export const UploadIcon = (props: IconProps) => (
+  <Icon {...props}><path d="M12 15V3" /><path d="m7 8 5-5 5 5" /><path d="M4 21h16" /></Icon>
+)
+
 export function BrandMark({ size = 28 }: { size?: number }) {
   return <img className="brand-mark" src={size > 48 ? '/logo.png' : '/logo-192.png'} alt="" width={size} height={size} />
 }

@@ -17,13 +17,26 @@ function credentialName(event: ControlEvent): ReactNode {
   )
 }
 
+function envName(event: ControlEvent): ReactNode {
+  if (!event.project) {
+    return 'um .env'
+  }
+
+  return (
+    <>
+      <strong>.env de {event.project} · {event.environment}</strong>
+      {event.env_file_deleted && <span className="disabled-tag">Excluído</span>}
+    </>
+  )
+}
+
 export function eventTone(action: string): string {
-  if (action.startsWith('credential.view')) return 'is-view'
-  if (action.startsWith('credential.copy')) return 'is-copy'
-  if (action === 'credential.delete' || action === 'user.disable' || action === 'user.reject') return 'is-delete'
+  if (action.startsWith('credential.view') || action.startsWith('env.view')) return 'is-view'
+  if (action.startsWith('credential.copy') || action.startsWith('env.copy') || action === 'env.download') return 'is-copy'
+  if (action === 'credential.delete' || action === 'env.delete' || action === 'user.disable' || action === 'user.reject') return 'is-delete'
   if (action === 'auth.login' || action === 'auth.logout') return 'is-login'
   if (action === 'auth.login_denied' || action === 'account.access_attempt') return 'is-failed'
-  if (action.startsWith('credential.')) return 'is-change'
+  if (action.startsWith('credential.') || action.startsWith('env.')) return 'is-change'
   return 'is-admin'
 }
 
@@ -40,6 +53,14 @@ export function describeEvent(event: ControlEvent): ReactNode {
     case 'credential.create': return <>criou {credentialName(event)}</>
     case 'credential.update': return <>alterou {credentialName(event)}{fields && <span className="text-secondary"> ({fields})</span>}</>
     case 'credential.delete': return <>excluiu {credentialName(event)}</>
+    case 'env.view': return <>visualizou {envName(event)}</>
+    case 'env.copy': return <>copiou {envName(event)}</>
+    case 'env.download': return <>baixou {envName(event)}</>
+    case 'env.view_previous': return <>visualizou uma versão anterior de {envName(event)}</>
+    case 'env.copy_previous': return <>copiou uma versão anterior de {envName(event)}</>
+    case 'env.create': return <>criou {envName(event)}</>
+    case 'env.update': return <>alterou {envName(event)}{fields && <span className="text-secondary"> ({fields})</span>}</>
+    case 'env.delete': return <>excluiu {envName(event)}</>
     case 'auth.login': return <>entrou no sistema</>
     case 'auth.logout': return <>saiu do sistema</>
     case 'auth.login_denied': return <>teve o login negado<span className="text-secondary"> ({DENIAL_REASONS[String(metadata.reason)] ?? String(metadata.reason ?? 'sem motivo')})</span></>
