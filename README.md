@@ -39,7 +39,7 @@
 
 ## Overview
 
-Sudo Secret React is the web client of the [Sudo Secret Flask API](https://github.com/id0ubl3g/sudo-secret-flask-api), built with React, TypeScript and Vite, with no UI library. People from the company's Google Workspace sign in with Google, and a new person waits for an administrator to approve the access. Once in, the team sees every credential of the organization in one list, searches and filters it by service and company, and reveals a password in a focused popup that hides it again after 20 seconds with an encryption animation. Every view, copy and change goes to the API's audit log, and administrators follow it in the **Painel de controle**: who is in, who saw or copied which password, when and from which device, over up to 6 months.
+Sudo Secret React is the web client of the [Sudo Secret Flask API](https://github.com/id0ubl3g/sudo-secret-flask-api), built with React, TypeScript and Vite, with no UI library. People from the company's Google Workspace sign in with Google, and a new person waits for an administrator to approve the access. Once in, the team sees every credential of the organization in one list, searches and filters it by service and company, and reveals a password in a focused popup that hides it again after 20 seconds with an encryption animation. The **Envs** section keeps the `.env` files of each project and environment in the same vault, shown in a terminal where `sudo cat .env` decrypts the values on screen for 20 seconds. Every view, copy and change goes to the API's audit log, and administrators follow it in the **Painel de controle**: who is in, who saw or copied which password, when and from which device, over up to 6 months.
 
 The screenshots in this README use made-up companies, people and data.
 
@@ -53,6 +53,10 @@ The screenshots in this README use made-up companies, people and data.
 - Copying a password puts it in the clipboard and clears it 30 seconds later
 - **Nova credencial** and **Editar credencial** forms where **Empresa** and **Serviço** open a dropdown of the names already in use, with how many credentials each one has, filtered as you type without accents or case. Typing a name in another case is saved with the spelling that already exists, so `microsoft 365` joins **Microsoft 365**
 - Activity of each credential in a timeline: who created it and changed which field, with the old and new email, company or service, and every previous password, which administrators can reveal or copy in the same spotlight
+- **Envs**: the `.env` files of each project and environment, listed by project (`~/nimbus-api`) with how many variables each has. The selected file opens in an Ubuntu-style terminal that runs `cat .env` and shows only the variable names with masked values. Pressing `sudo cat .env` (or Enter) types `sudo`, decrypts the values in place with the same scramble animation as the passwords and hides them again after 20 seconds, on **Ocultar** or on Esc
+- Envs can be copied (the clipboard is cleared after 30 seconds) or downloaded as `<project>-<environment>.env`, and each read is logged as a view, copy or download
+- **Novo .env** and editing open a nano-style editor with `^S` to save and `^X` to cancel, **Carregar arquivo** to import a local `.env`, a live count of variables and lines, and the project and environment picked from the names already in use. Errors show in a fixed line under the editor, so nothing moves
+- Activity of each `.env` with the variables added (`+`), changed (`~`) and removed (`−`) in each version, never their values, and every previous version opened in the same terminal
 - Sidebar that collapses into a rail of icons (kept between visits), and the logo or the name **Sudo Secret** that always brings back the credentials
 - Profile menu with the account, the organization, the role and, for administrators, **Painel de controle** with a dot when someone is waiting for access
 - Access token kept only in memory and refreshed through an `HttpOnly` cookie, so a reload keeps the session without the token ever touching `localStorage`
@@ -74,6 +78,22 @@ The screenshots in this README use made-up companies, people and data.
 
 <p align="center">
   <img src=".github/credential-activity.png" alt="Activity timeline of a credential, with a password change, an email change from the old address to the new one, an earlier password change and the creation, each previous password hidden with reveal and copy buttons" width="100%">
+</p>
+
+<p align="center">
+  <img src=".github/envs.png" alt="Envs with the files grouped by project on the left and Nimbus API production open in an Ubuntu-style terminal running cat .env, every variable name shown with masked values and the sudo cat .env suggestion at the prompt" width="100%">
+</p>
+
+<p align="center">
+  <img src=".github/env-reveal.png" alt="The same terminal after sudo cat .env, with the comments, keys and values of the file decrypted, the countdown ring at 19 seconds and Ocultar in the title bar" width="100%">
+</p>
+
+<p align="center">
+  <img src=".github/env-form.png" alt="Editing Nimbus API production in a nano-style editor with the project and environment fields, Carregar arquivo, the variable and line count and the ^S Salvar and ^X Cancelar shortcuts" width="100%">
+</p>
+
+<p align="center">
+  <img src=".github/env-activity.png" alt="Activity of a .env with two updates and the creation, each listing the variables added, changed and removed, and each previous version opened with sudo cat .env" width="100%">
 </p>
 
 <!-- markdownlint-enable MD033 -->
@@ -115,6 +135,10 @@ Administrators open the **Painel de controle** from the profile menu. It is a la
   │   ├── credential-activity.png
   │   ├── credential-form.png
   │   ├── credentials.png
+  │   ├── env-activity.png
+  │   ├── env-form.png
+  │   ├── env-reveal.png
+  │   ├── envs.png
   │   ├── filters.png
   │   ├── login.png
   │   ├── reveal.png
@@ -135,6 +159,9 @@ Administrators open the **Painel de controle** from the profile menu. It is a la
   │   │   ├── ControlPanel.tsx
   │   │   ├── CredentialFilters.tsx
   │   │   ├── CredentialsPanel.tsx
+  │   │   ├── EnvsPanel.tsx
+  │   │   ├── EnvTerminal.tsx
+  │   │   ├── Footer.tsx
   │   │   ├── icons.tsx
   │   │   ├── Modal.tsx
   │   │   ├── ProfileMenu.tsx
@@ -145,6 +172,7 @@ Administrators open the **Painel de controle** from the profile menu. It is a la
   │   │   ├── api.ts
   │   │   ├── audit.tsx
   │   │   ├── auth.tsx
+  │   │   ├── env.ts
   │   │   ├── feedback.tsx
   │   │   ├── format.ts
   │   │   └── google.ts
@@ -249,6 +277,14 @@ On a server, clone this repository into `frontend/` inside the API and run the A
 
 <!-- markdownlint-enable MD033 -->
 
+### Keeping a Project's .env
+
+1. Open **Envs** in the sidebar and press **Novo .env**.
+2. Type the project and the environment, or pick them from the ones already in use, then paste the file or press **Carregar arquivo**. Press `^S` or **Salvar**: the content is encrypted before it reaches the database.
+3. The file shows in the list under its project. Its terminal runs `cat .env` with every value masked.
+4. Press `sudo cat .env` or Enter to decrypt it for 20 seconds, or use the buttons above the terminal to copy or download it.
+5. When a variable changes, press the pencil, edit it in the editor and save. As an administrator, the clock button shows which variables changed in each version and opens any previous one.
+
 ### Following Who Used a Password
 
 1. As an administrator, open the profile menu at the bottom of the sidebar and choose **Painel de controle**.
@@ -272,14 +308,15 @@ On a server, clone this repository into `frontend/` inside the API and run the A
 3. After 20 seconds, or when it is closed, the characters are replaced by random ones for about a second and settle into dots before the popup closes and the password leaves memory. **Copiar** and **Fechar** are locked during the animation.
 4. A copied password is cleared from the clipboard after 30 seconds.
 5. Previous passwords in a credential's activity use the same spotlight and are logged as `view_previous` and `copy_previous`.
+6. Envs work the same way: the list only carries the variable names, `sudo cat .env` calls `POST /api/envs/<id>/reveal`, and the values scramble back into dots after 20 seconds. Copy and download call `.../copy` and `.../download`, and previous versions are logged as `env.view_previous` and `env.copy_previous`.
 
 ## How Roles Shape the Interface
 
 | Role | What the interface shows |
 | ---- | ------------------------ |
-| `viewer` | The credentials list, search and filters, and the reveal and copy of passwords |
-| `editor` | Everything above and **Nova credencial** and **Editar** |
-| `admin` | Everything above and delete, the activity of each credential with its previous passwords, and the **Painel de controle** with **Usuários** and **Atividade** |
+| `viewer` | The credentials list, search and filters, the reveal and copy of passwords, and the **Envs** terminal with reveal, copy and download |
+| `editor` | Everything above and **Nova credencial**, **Novo .env** and editing both |
+| `admin` | Everything above and delete, the activity of each credential and `.env` with their previous versions, and the **Painel de controle** with **Usuários** and **Atividade** |
 
 ## License
 
