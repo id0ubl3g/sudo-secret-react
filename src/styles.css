@@ -707,12 +707,11 @@ input::placeholder { color: var(--color-text-tertiary); }
 .spotlight-actions { display: flex; gap: var(--space-2); margin-left: auto; }
 .spotlight-secret { transition: color 200ms ease, background 200ms ease, border-color 200ms ease; }
 .is-encrypting .spotlight-secret { color: var(--color-primary-text); background: var(--color-primary-soft); border-color: rgba(26, 115, 232, 0.35); text-shadow: 0 0 6px rgba(26, 115, 232, 0.35); user-select: none; }
-.is-sealed .spotlight-secret { color: var(--color-text-tertiary); letter-spacing: 0.12em; user-select: none; animation: spotlight-seal 450ms ease forwards; }
+.is-sealed .spotlight-secret { color: var(--color-text-tertiary); user-select: none; }
 .is-sealed .spotlight { animation: spotlight-out 450ms ease 150ms forwards; }
 .is-sealed.spotlight-backdrop { animation: spotlight-backdrop-out 450ms ease 150ms forwards; }
 .spotlight-lock { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--color-primary-soft); color: var(--color-primary); }
 .is-encrypting .spotlight-lock { animation: spotlight-pulse 600ms ease-in-out infinite alternate; }
-@keyframes spotlight-seal { 40% { transform: scale(1.02); } to { transform: scale(1); } }
 @keyframes spotlight-out { to { opacity: 0; transform: scale(0.97); } }
 @keyframes spotlight-backdrop-out { to { opacity: 0; } }
 @keyframes spotlight-pulse { to { transform: scale(1.12); } }
