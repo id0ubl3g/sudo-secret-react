@@ -55,11 +55,11 @@
   --color-inverse-text: #f1f3f4;
   --color-on-primary: #fff;
 
-  --terminal-bg: #300a24;
+  --terminal-bg: #0c0c0c;
   --terminal-bar: #2c2c2c;
   --terminal-border: #1d1d1d;
   --terminal-text: #ffffff;
-  --terminal-muted: #a99aa5;
+  --terminal-muted: #9a9a9a;
   --terminal-prompt: #8ae234;
   --terminal-path: #729fcf;
   --terminal-key: #34e2e2;
