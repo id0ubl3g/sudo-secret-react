@@ -1,12 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ACCESS_LABELS, ROLE_LABELS } from '../lib/format'
-import { CheckIcon, MoreIcon } from './icons'
+import { CloseIcon, MoreIcon } from './icons'
 import type { Access, Role, User } from '../types'
 
 const ROLES: Role[] = ['viewer', 'editor', 'admin']
 const ACCESSES: Access[] = ['all', 'credentials', 'envs']
-const MENU_WIDTH = 248
+const MENU_WIDTH = 264
+const ACCESS_SHORT_LABELS: Record<Access, string> = { all: 'Ambos', credentials: 'Credenciais', envs: 'Envs' }
 const GAP = 6
+
+let closeActiveMenu: (() => void) | null = null
 
 type UserMenuProps = {
   target: User
@@ -41,6 +44,14 @@ export default function UserMenu({ target, onRole, onAccess, onRevokeSessions, o
       return
     }
 
+    const closeThis = () => setOpen(false)
+
+    if (closeActiveMenu && closeActiveMenu !== closeThis) {
+      closeActiveMenu()
+    }
+
+    closeActiveMenu = closeThis
+
     function close(event: Event) {
       if (event instanceof KeyboardEvent) {
         if (event.key === 'Escape') {
@@ -52,26 +63,31 @@ export default function UserMenu({ target, onRole, onAccess, onRevokeSessions, o
         return
       }
 
-      if (event.type === 'scroll' || (!menu.current?.contains(event.target as Node) && !trigger.current?.contains(event.target as Node))) {
-        setOpen(false)
+      if (menu.current?.contains(event.target as Node) || trigger.current?.contains(event.target as Node)) {
+        return
       }
+
+      setOpen(false)
     }
 
-    document.addEventListener('mousedown', close)
+    document.addEventListener('mousedown', close, true)
     document.addEventListener('keydown', close, true)
     window.addEventListener('resize', close)
     document.addEventListener('scroll', close, true)
 
     return () => {
-      document.removeEventListener('mousedown', close)
+      document.removeEventListener('mousedown', close, true)
       document.removeEventListener('keydown', close, true)
       window.removeEventListener('resize', close)
       document.removeEventListener('scroll', close, true)
+
+      if (closeActiveMenu === closeThis) {
+        closeActiveMenu = null
+      }
     }
   }, [open])
 
   function choose(action: () => void) {
-    setOpen(false)
     action()
   }
 
@@ -98,41 +114,44 @@ export default function UserMenu({ target, onRole, onAccess, onRevokeSessions, o
           aria-label={`Opções de ${target.name}`}
           style={{ width: MENU_WIDTH, left: position?.left ?? -9999, top: position?.top, bottom: position?.bottom, visibility: position ? 'visible' : 'hidden' }}
         >
+          <div className="user-menu-header">
+            <span className="truncate">{target.name}</span>
+            <button className="icon-btn icon-btn-sm" onClick={() => setOpen(false)} aria-label="Fechar" title="Fechar"><CloseIcon size={16} /></button>
+          </div>
           <span className="user-menu-label">Perfil</span>
-          {ROLES.map((role) => (
-            <button key={role} role="menuitemradio" aria-checked={target.role === role} className="user-menu-item" onClick={() => choose(() => target.role !== role && onRole(role))}>
-              <span className="user-menu-check">{target.role === role && <CheckIcon size={14} />}</span>
-              {ROLE_LABELS[role]}
-            </button>
-          ))}
+          <div className="segmented user-menu-segmented" role="radiogroup" aria-label="Perfil">
+            {ROLES.map((role) => (
+              <button key={role} role="radio" aria-checked={target.role === role} className={target.role === role ? 'segmented-item is-active' : 'segmented-item'} onClick={() => choose(() => target.role !== role && onRole(role))}>
+                {ROLE_LABELS[role]}
+              </button>
+            ))}
+          </div>
 
           <span className="user-menu-label">Acesso</span>
           {isAdmin ? (
             <span className="user-menu-note">Admins acessam credenciais e envs</span>
           ) : (
-            ACCESSES.map((access) => (
-              <button key={access} role="menuitemradio" aria-checked={target.access === access} className="user-menu-item" onClick={() => choose(() => target.access !== access && onAccess(access))}>
-                <span className="user-menu-check">{target.access === access && <CheckIcon size={14} />}</span>
-                {ACCESS_LABELS[access]}
-              </button>
-            ))
+            <div className="segmented user-menu-segmented" role="radiogroup" aria-label="Acesso">
+              {ACCESSES.map((access) => (
+                <button key={access} role="radio" aria-checked={target.access === access} className={target.access === access ? 'segmented-item is-active' : 'segmented-item'} onClick={() => choose(() => target.access !== access && onAccess(access))} title={ACCESS_LABELS[access]}>
+                  {ACCESS_SHORT_LABELS[access]}
+                </button>
+              ))}
+            </div>
           )}
 
           <span className="user-menu-divider" />
           {target.status === 'active' ? (
             <>
               <button role="menuitem" className="user-menu-item" onClick={() => choose(onRevokeSessions)}>
-                <span className="user-menu-check" />
                 Encerrar sessões
               </button>
               <button role="menuitem" className="user-menu-item is-danger" onClick={() => choose(onDisable)}>
-                <span className="user-menu-check" />
                 Desativar
               </button>
             </>
           ) : (
             <button role="menuitem" className="user-menu-item is-primary" onClick={() => choose(onEnable)}>
-              <span className="user-menu-check" />
               Reativar
             </button>
           )}
